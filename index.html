@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IB Math AA HL - Prior Knowledge Practice</title>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; display: flex; margin: 0; background-color: #f4f7f6; color: #333; }
+        #sidebar { width: 300px; background-color: #2c3e50; color: white; padding: 20px; height: 100vh; overflow-y: auto; box-sizing: border-box; }
+        #sidebar h2 { font-size: 1.2rem; border-bottom: 1px solid #7f8c8d; padding-bottom: 10px; }
+        .topic-label { display: block; margin: 10px 0; cursor: pointer; }
+        #main-content { flex-grow: 1; padding: 40px; display: flex; flex-direction: column; align-items: center; }
+        .card { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 100%; max-width: 600px; text-align: center; margin-bottom: 20px; }
+        button { background-color: #3498db; color: white; border: none; padding: 10px 20px; font-size: 1rem; border-radius: 5px; cursor: pointer; margin: 5px; transition: background 0.3s; }
+        button:hover { background-color: #2980b9; }
+        button:disabled { background-color: #bdc3c7; cursor: not-allowed; }
+        #solution-container { display: none; margin-top: 20px; padding-top: 20px; border-top: 1px dashed #ccc; color: #27ae60; }
+        /* --- Base layout container --- */
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    flex-direction: row; /* Side-by-side layout on desktop */
+    gap: 30px;
+    background-color: #f9f9f9;
+}
+
+/* --- Sidebar setup --- */
+#sidebar {
+    flex: 0 0 280px; /* Sidebar stays exactly 280px wide on desktop */
+    background: dark-blue;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    height: fit-content;
+}
+
+/* --- Main workspace --- */
+#main-content {
+    flex: 1; /* Takes up all remaining horizontal space */
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* --- Topic labels formatting --- */
+.topic-label {
+    display: block;
+    margin: 12px 0;
+    cursor: pointer;
+    font-size: 0.95rem;
+}
+
+/* --- RESPONSIVE MOBILE OVERRIDE --- */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column; /* Stack vertically on small screens */
+        padding: 10px;
+        gap: 15px;
+    }
+
+    #sidebar {
+        flex: none;
+        width: auto; /* Allow full width on mobile */
+    }
+
+    #main-content {
+        padding: 20px; /* Slightly tighter spacing for small screens */
+    }
+}
+    </style>
+</head>
+<body>
+
+    <div id="sidebar">
+        <h2>Prior Knowledge Topics</h2>
+        <label class="topic-label">
+            <input type="checkbox" id="topic-factorising" value="factorising" checked>
+            Solving Quadratics (\(x^2+bx+c=0\))
+        </label>
+        <label class="topic-label">
+            <input type="checkbox" id="topic-non-monic" value="non-monic" checked>
+            Solving Quadratics (\(ax^2+bx+c=0\))
+        </label>
+        <label class="topic-label">
+            <input type="checkbox" id="topic-formula" value="formula" checked>
+            Quadratic Formula (3 s.f.)
+        </label>
+        <label class="topic-label">
+            <input type="checkbox" id="topic-formula-exact" value="formula-exact" checked>
+            Quadratic Formula (Exact Answers)
+        </label>
+        <label class="topic-label">
+            <input type="checkbox" id="topic-compsq-1" value="compsq-1" checked>
+            Complete the Square (Monic, Even \(b\))
+        </label>
+        <label class="topic-label">
+            <input type="checkbox" id="topic-compsq-2" value="compsq-2" checked>
+            Complete the Square (Monic, Odd \(b\))
+        </label>
+        <label class="topic-label">
+            <input type="checkbox" id="topic-indices-fluency" value="indices-fluency" checked>
+            Laws of Indices (Calculus Fluency)
+        </label>
+        <label class="topic-label">
+            <input type="checkbox" id="topic-surds-simplify" value="surds-simplify" checked>
+            Surds: Simplifying
+        </label>
+        <label class="topic-label">
+            <input type="checkbox" id="topic-surds-arithmetic" value="surds-arithmetic" checked>
+            Surds: Add, Subtract & Multiply
+        </label>
+        <label class="topic-label">
+            <input type="checkbox" id="topic-simlinear" value="simlinear" checked>
+            Simultaneous Equations: Linear
+        </label>
+        <label class="topic-label">
+            <input type="checkbox" id="topic-trig-right" value="trig-right" checked>
+            Trigonometry: Right-Angled (SOHCAHTOA)
+        </label>
+        <label class="topic-label">
+            <input type="checkbox" id="topic-algfrac-simplify" value="algfrac-simplify" checked>
+            Algebraic Fractions: Simplify
+        </label>
+        <label class="topic-label">
+            <input type="checkbox" id="topic-algfrac-solve" value="algfrac-solve" checked>
+            Algebraic Fractions: Solve Equations
+        </label>
+    </div>
+
+    <div id="main-content">
+        <h1>Practice Generator</h1>
+        
+        <div class="card">
+            <h3 id="question-prompt">Select a topic and click 'New Question'</h3>
+            <div id="question-display" style="font-size: 1.5rem; margin: 20px 0; min-height: 40px;"></div>
+            
+            <div>
+                <button id="btn-new" onclick="generateQuestion()">New Question</button>
+                <button id="btn-solution" onclick="revealSolution()" disabled>Reveal Solution</button>
+            </div>
+
+            <div id="solution-container">
+                <strong>Worked Solution:</strong>
+                <div id="solution-display" style="margin-top: 10px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSolution = "";
+
+// Global mapping of topic IDs to their generator functions
+const questionRegistry = {
+    'factorising': generateFactorisingQuestion,
+    'non-monic': generateNonMonicFactorisingQuestion,
+    'formula': generateQuadraticFormulaQuestion,
+    'formula-exact': generateQuadraticFormulaExactQuestion,
+    'compsq-1': generateCompSqLevel1,
+    'compsq-2': generateCompSqLevel2,
+    'indices-fluency': generateIndicesFluencyQuestion,
+    'surds-simplify': generateSurdsSimplifyQuestion,
+    'surds-arithmetic': generateSurdsArithmeticQuestion,
+    'simlinear': generateSimultaneousLinearQuestion,
+    'trig-right': generateTrigRightAngleQuestion,
+    'algfrac-simplify': generateAlgFracSimplify,
+    'algfrac-solve': generateAlgFracSolve
+};
+
+        function formatTerm(coeff, variable, isFirst) {
+            if (coeff === 0) return "";
+            let sign = coeff > 0 ? (isFirst ? "" : "+ ") : "- ";
+            let absCoeff = Math.abs(coeff);
+            let coeffStr = (absCoeff === 1 && variable !== "") ? "" : absCoeff;
+            return sign + coeffStr + variable;
+        }
+
+        // Global Utility: Greatest Common Divisor (GCD)
+        function gcd(a, b) {
+            return b ? gcd(b, a % b) : Math.abs(a);
+        }
+
+        // Global Utility: Simplify any square root √d into k√m
+        function simplifySurd(d) {
+            if (d < 0) return { outside: 0, inside: d, isPerfectSquare: false, latex: "" };
+            if (d === 0) return { outside: 0, inside: 0, isPerfectSquare: true, latex: "0" };
+
+            let outside = 1;
+            let inside = d;
+
+            // Find the largest perfect square factor
+            for (let i = Math.floor(Math.sqrt(d)); i >= 2; i--) {
+                if (d % (i * i) === 0) {
+                    outside = i;
+                    inside = d / (i * i);
+                    break;
+                }
+            }
+
+            let isPerfectSquare = (inside === 1);
+            let latex = "";
+
+            if (isPerfectSquare) {
+                latex = `${outside}`;
+            } else {
+                let outStr = outside === 1 ? "" : `${outside}`;
+                latex = `${outStr}\\sqrt{${inside}}`;
+            }
+
+            return { outside, inside, isPerfectSquare, latex };
+        }
+
+        // Global Utility: Simplify fractions cleanly (Updated to handle denominator = 1)
+        function simplifyFraction(num, den) {
+            if (num === 0) return "0";
+            let common = gcd(num, den);
+            let simpNum = num / common;
+            let simpDen = den / common;
+            
+            // Adjust signs so denominator is always positive
+            if (simpDen < 0) {
+                simpNum = -simpNum;
+                simpDen = -simpDen;
+            }
+
+            if (simpDen === 1) return `${simpNum}`;
+            if (simpNum < 0) return `-\\frac{${Math.abs(simpNum)}}{${simpDen}}`;
+            return `\\frac{${simpNum}}{${simpDen}}`;
+        }
+
+        function generateFactorisingQuestion() {
+            // Generate roots r1 and r2 between -9 and 9
+            let r1 = Math.floor(Math.random() * 19) - 9;
+            let r2 = Math.floor(Math.random() * 19) - 9;
+            
+            // Allow for difference of two squares by occasionally forcing r2 = -r1
+            if (Math.random() < 0.2) r2 = -r1; 
+
+            // (x - r1)(x - r2) = x^2 - (r1+r2)x + (r1*r2)
+            let b = -(r1 + r2);
+            let c = r1 * r2;
+
+            // Format equation strings cleanly
+            let eqStr = "x^2 ";
+            if (b !== 0) eqStr += formatTerm(b, "x ", false);
+            if (c !== 0) eqStr += formatTerm(c, "", b === 0);
+            eqStr += "= 0";
+
+            // Format solution strings cleanly (Fixes the ++ bug and handles 0 roots)
+            let factoredStr = "";
+            if (r1 === 0 && r2 === 0) {
+                factoredStr = "x^2 = 0";
+            } else if (r1 === 0) {
+                factoredStr = `x(x ${formatTerm(-r2, "", false)}) = 0`;
+            } else if (r2 === 0) {
+                factoredStr = `x(x ${formatTerm(-r1, "", false)}) = 0`;
+            } else {
+                let factor1 = formatTerm(-r1, "", false);
+                let factor2 = formatTerm(-r2, "", false);
+                factoredStr = `(x ${factor1})(x ${factor2}) = 0`;
+            }
+            
+            let question = `$$${eqStr}$$`;
+            let solution = `$$${eqStr}$$ $$${factoredStr}$$ $$x = ${r1} \\text{ or } x = ${r2}$$`;
+
+            return { 
+                promptText: "Solve the following equation by factorising:",
+                question: `$$${eqStr}$$`, 
+                solution: `$$${eqStr}$$ $$${factoredStr}$$ $$x = ${r1} \\text{ or } x = ${r2}$$` 
+            };
+        }
+
+        
+
+        function generateNonMonicFactorisingQuestion() {
+            // Root 1: Integer p
+            let p = Math.floor(Math.random() * 19) - 9; 
+            
+            // Root 2: Fraction q/k
+            let k = Math.floor(Math.random() * 4) + 2; // Denominators 2 to 5 for simplicity
+            let q = Math.floor(Math.random() * 19) - 9; 
+            
+            // Ensure q/k is actually a fraction and not a hidden integer
+            while (q % k === 0) {
+                q = Math.floor(Math.random() * 19) - 9;
+            }
+
+            // Expanding (x - p)(kx - q) = 0
+            // kx^2 - qx - pkx + pq = 0
+            // a = k, b = -(q + pk), c = pq
+            let a = k;
+            let b = -(q + p * k);
+            let c = p * q;
+
+            // Format equation strings cleanly
+            let eqStr = `${a}x^2 `;
+            if (b !== 0) eqStr += formatTerm(b, "x ", false);
+            if (c !== 0) eqStr += formatTerm(c, "", false);
+            eqStr += "= 0";
+
+            // Format solution strings 
+            let factor1 = p === 0 ? "x" : `(x ${formatTerm(-p, "", false)})`;
+            let factor2 = `(${k}x ${formatTerm(-q, "", false)})`;
+            
+            // Randomly swap the order of brackets so the fraction isn't always second
+            let factoredStr = Math.random() > 0.5 ? `${factor1}${factor2} = 0` : `${factor2}${factor1} = 0`;
+            
+            let root1Str = p;
+            let root2Str = simplifyFraction(q, k);
+
+            let question = `$$${eqStr}$$`;
+            let solution = `$$${eqStr}$$ $$${factoredStr}$$ $$x = ${root1Str} \\text{ or } x = ${root2Str}$$`;
+
+            return { 
+                promptText: "Solve the following equation by factorising:",
+                question: `$$${eqStr}$$`, 
+                solution: `$$${eqStr}$$ $$${factoredStr}$$ $$x = ${root1Str} \\text{ or } x = ${root2Str}$$` 
+            };
+        }
+
+        function generateQuadraticFormulaQuestion() {
+            let a = 0, b = 0, c = 0, discriminant = -1;
+
+            // Loop until we get a valid quadratic with real roots
+            while (discriminant < 0 || a === 0) {
+                a = Math.floor(Math.random() * 11) - 5; // Between -5 and 5
+                b = Math.floor(Math.random() * 21) - 10; // Between -10 and 10
+                c = Math.floor(Math.random() * 21) - 10; // Between -10 and 10
+                discriminant = (b * b) - (4 * a * c);
+            }
+
+            // Format the equation string cleanly
+            let eqStr = "";
+            if (a === 1) eqStr += "x^2 ";
+            else if (a === -1) eqStr += "-x^2 ";
+            else eqStr += `${a}x^2 `;
+            
+            if (b !== 0) eqStr += formatTerm(b, "x ", false);
+            if (c !== 0) eqStr += formatTerm(c, "", false);
+            eqStr += "= 0";
+
+            // Evaluate roots and format to 3 significant figures
+            let root1 = (-b + Math.sqrt(discriminant)) / (2 * a);
+            let root2 = (-b - Math.sqrt(discriminant)) / (2 * a);
+
+            // Number() drops any trailing zeros that toPrecision might add unnecessarily, 
+            // but for exact 3 s.f. representation, keeping the string is often better pedagogically.
+            let ans1 = root1.toPrecision(3);
+            let ans2 = root2.toPrecision(3);
+
+            // Constructing the worked solution steps in LaTeX
+            let formulaStep = `x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}`;
+            
+            // Format substitutions nicely (using brackets for negative numbers)
+            let subB = b < 0 ? `(${b})` : b;
+            let subA = a < 0 ? `(${a})` : a;
+            let subC = c < 0 ? `(${c})` : c;
+            
+            let substitutionStep = `x = \\frac{-${subB} \\pm \\sqrt{${subB}^2 - 4(${a})(${c})}}{2(${a})}`;
+            let simplifiedStep = `x = \\frac{${-b} \\pm \\sqrt{${discriminant}}}{${2 * a}}`;
+            
+            let finalAnsStep;
+            if (discriminant === 0) {
+                finalAnsStep = `x \\approx ${ans1}`;
+            } else {
+                finalAnsStep = `x \\approx ${ans1} \\text{ or } x \\approx ${ans2}`;
+            }
+
+            let question = `$$${eqStr}$$`;
+            let solution = `$$${eqStr}$$ $$${formulaStep}$$ $$${substitutionStep}$$ $$${simplifiedStep}$$ $$${finalAnsStep}$$`;
+
+            return { 
+                promptText: "Solve the following equation using the quadratic formula (Give answers to 3 s.f.):",
+                question: `$$${eqStr}$$`, 
+                solution: `$$${eqStr}$$ $$${formulaStep}$$ $$${substitutionStep}$$ $$${simplifiedStep}$$ $$${finalAnsStep}$$` 
+            };
+        }
+
+        function generateQuadraticFormulaExactQuestion() {
+    let a = 0, b = 0, c = 0, discriminant = -1;
+
+    // Loop to get real roots (discriminant > 0)
+    while (discriminant <= 0 || a === 0) {
+        a = Math.floor(Math.random() * 9) - 4;   // -4 to 4
+        b = Math.floor(Math.random() * 17) - 8;  // -8 to 8
+        c = Math.floor(Math.random() * 17) - 8;  // -8 to 8
+        discriminant = (b * b) - (4 * a * c);
+    }
+
+    // Format initial equation layout string
+    let eqStr = "";
+    if (a === 1) eqStr += "x^2 ";
+    else if (a === -1) eqStr += "-x^2 ";
+    else eqStr += `${a}x^2 `;
+    
+    if (b !== 0) eqStr += formatTerm(b, "x ", false);
+    if (c !== 0) eqStr += formatTerm(c, "", false);
+    eqStr += "= 0";
+
+    // Process the surd using our helper function
+    let surd = simplifySurd(discriminant);
+
+    // Build the structural LaTeX steps
+    let formulaStep = `x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}`;
+    
+    // Unsimplified substitution step formatting
+    let subB = b < 0 ? `(${b})` : b;
+    let substitutionStep = `x = \\frac{-${subB} \\pm \\sqrt{${subB}^2 - 4(${a})(${c})}}{2(${a})}`;
+    
+    let simplifiedStep = `x = \\frac{${-b} \\pm \\sqrt{${discriminant}}}{${2 * a}}`;
+    let finalAnsStep = "";
+
+    let N1 = -b;
+    let N2 = surd.outside;
+    let D = 2 * a;
+
+    if (surd.isPerfectSquare) {
+        // Rational solutions: calculate both distinctly
+        let root1Num = N1 + N2;
+        let root2Num = N1 - N2;
+        let ans1 = simplifyFraction(root1Num, D);
+        let ans2 = simplifyFraction(root2Num, D);
+        finalAnsStep = `x = ${ans1} \\text{ or } x = ${ans2}`;
+    } else {
+        // Irrational solutions: simplify by dividing out common factor from N1, N2, and D
+        let commonFactor = gcd(gcd(Math.abs(N1), N2), Math.abs(D));
+        
+        let n1 = N1 / commonFactor;
+        let n2 = N2 / commonFactor;
+        let d_new = D / commonFactor;
+
+        // Adjust signs if the denominator ended up negative
+        if (d_new < 0) {
+            n1 = -n1;
+            d_new = -d_new;
+        }
+
+        let term1 = n1 === 0 ? "" : `${n1}`;
+        let term2 = n2 === 1 ? `\\sqrt{${surd.inside}}` : `${n2}\\sqrt{${surd.inside}}`;
+        
+        if (d_new === 1) {
+            finalAnsStep = n1 === 0 ? `x = \\pm ${term2}` : `x = ${term1} \\pm ${term2}`;
+        } else {
+            let numerator = n1 === 0 ? `\\pm ${term2}` : `${term1} \\pm ${term2}`;
+            finalAnsStep = `x = \\frac{${numerator}}{${d_new}}`;
+        }
+    }
+
+    let question = `$$${eqStr}$$`;
+    let solution = `$$${eqStr}$$ $$${formulaStep}$$ $$${substitutionStep}$$ $$${simplifiedStep}$$ $$x = \\frac{${-b} \\pm ${surd.latex}}{${2 * a}}$$ $$${finalAnsStep}$$`;
+
+    return {
+        promptText: "Solve the following equation using the quadratic formula. Give your answer in its simplest exact form (integer, fraction, or surd):",
+        question: question,
+        solution: solution
+    };
+}
+
+      function generateCompSqLevel1() {
+            let halfB = 0;
+            // Get a non-zero even coefficient for b
+            while (halfB === 0) halfB = Math.floor(Math.random() * 11) - 5; 
+            let b = 2 * halfB;
+            let c = Math.floor(Math.random() * 21) - 10;
+            
+            let eqStr = `x^2 ${formatTerm(b, "x ", false)}${formatTerm(c, "", false)}`;
+            
+            // Step: (x + b/2)^2 - (b/2)^2 + c
+            let step2 = `(x ${formatTerm(halfB, "", false)})^2 - (${halfB})^2 ${formatTerm(c, "", false)}`;
+            
+            // Step: (x + b/2)^2 + constant
+            let constant = c - (halfB * halfB);
+            let step3 = `(x ${formatTerm(halfB, "", false)})^2 ${formatTerm(constant, "", false)}`;
+            
+            return {
+                promptText: "Complete the square for the following expression:",
+                question: `$$${eqStr}$$`,
+                solution: `$$${eqStr}$$ $$= ${step2}$$ $$= ${step3}$$`
+            };
+        }
+
+        function generateCompSqLevel2() {
+            let b = 0;
+            // Get an odd coefficient for b
+            while (b % 2 === 0) b = Math.floor(Math.random() * 19) - 9; 
+            let c = Math.floor(Math.random() * 21) - 10;
+            
+            let eqStr = `x^2 ${formatTerm(b, "x ", false)}${formatTerm(c, "", false)}`;
+            
+            let signB = b > 0 ? "+" : "-";
+            let absB = Math.abs(b);
+            let bOver2 = `\\frac{${absB}}{2}`;
+            
+            // Step: (x + b/2)^2 - (b/2)^2 + c
+            let step2 = `\\left(x ${signB} ${bOver2}\\right)^2 - \\left(${signB === "-" ? "-" : ""}${bOver2}\\right)^2 ${formatTerm(c, "", false)}`;
+            
+            // Step: Combine constants (-b^2/4 + 4c/4)
+            let num = (4 * c) - (b * b); 
+            let signConst = num > 0 ? "+" : "-";
+            let absNum = Math.abs(num);
+            let step3 = `\\left(x ${signB} ${bOver2}\\right)^2 ${signConst} \\frac{${absNum}}{4}`;
+            
+            return {
+                promptText: "Complete the square for the following expression:",
+                question: `$$${eqStr}$$`,
+                solution: `$$${eqStr}$$ $$= ${step2}$$ $$= ${step3}$$`
+            };
+        }
+
+
+        // Global Utility: Simplifies fraction and returns structured components for precise layout manipulation
+        function simplifyFractionObj(num, den) {
+            if (num === 0) return { n: 0, d: 1, latex: "0" };
+            let common = gcd(Math.abs(num), Math.abs(den));
+            let n = num / common;
+            let d = den / common;
+            if (d < 0) { n = -n; d = -d; }
+            
+            let latex = "";
+            if (d === 1) latex = `${n}`;
+            else if (n < 0) latex = `-\\frac{${Math.abs(n)}}{${d}}`;
+            else latex = `\\frac{${n}}{${d}}`;
+            
+            return { n, d, latex };
+        }
+
+        // Helper to cleanly format polynomials with fractional terms without sign duplication
+        function formatIndexTerm(coeffObj, powerStr, isFirst) {
+            if (coeffObj.n === 0) return "";
+            let sign = coeffObj.n > 0 ? "+" : "-";
+            if (isFirst) sign = coeffObj.n > 0 ? "" : "-";
+            
+            let absNum = Math.abs(coeffObj.n);
+            let coeffLatex = "";
+            if (coeffObj.d === 1) {
+                coeffLatex = (absNum === 1 && powerStr !== "") ? "" : `${absNum}`;
+            } else {
+                coeffLatex = `\\frac{${absNum}}{${coeffObj.d}}`;
+            }
+            return `${sign} ${coeffLatex}${powerStr}`;
+        }
+
+        function generateIndicesFluencyQuestion() {
+            // Randomly choose between 4 distinct calculus-prep archetypes
+            let archetype = Math.floor(Math.random() * 4) + 1;
+            let question = "", solution = "";
+
+            if (archetype === 1) {
+                // --- Archetype 1: Radical in Denominator to kx^n ---
+                let A = Math.floor(Math.random() * 7) + 2; 
+                let B = Math.floor(Math.random() * 5) + 2; 
+                while (gcd(A, B) === A || gcd(A, B) === B) { B = Math.floor(Math.random() * 5) + 2; }
+                
+                let n = Math.floor(Math.random() * 3) + 2; // root index: 2, 3, 4
+                let m = Math.floor(Math.random() * 4) + 1; // inner power: 1 to 4
+                while (m % n === 0) { m = Math.floor(Math.random() * 4) + 1; }
+
+                let radLatex = n === 2 ? `\\sqrt{x^{${m === 1 ? "" : m}}}` : `\\sqrt[${n}]{x^${m}}`;
+                question = `\\frac{${A}}{${B}${radLatex}}`;
+                
+                let step1 = `\\frac{${A}}{${B}x^{\\frac{${m}}{${n}}}}`;
+                let finalCoeff = simplifyFractionObj(A, B);
+                let finalPower = simplifyFractionObj(-m, n);
+                let step2 = `${finalCoeff.latex}x^{${finalPower.latex}}`;
+
+                solution = `$$${question}$$ $$= ${step1}$$ $$= ${step2}$$`;
+
+            } else if (archetype === 2) {
+                // --- Archetype 2: Product & Quotient with Fractional Coefficients ---
+                let A = Math.floor(Math.random() * 5) + 1;
+                let B = Math.floor(Math.random() * 3) + 2;
+                let C = Math.floor(Math.random() * 5) + 1;
+                let D = Math.floor(Math.random() * 3) + 2;
+                let E = Math.floor(Math.random() * 3) + 2;
+
+                let p = Math.floor(Math.random() * 6) - 2; // Powers
+                let q = Math.floor(Math.random() * 6) - 2;
+                let r = Math.floor(Math.random() * 4) - 1;
+
+                let f1 = simplifyFractionObj(A, B);
+                let f2 = simplifyFractionObj(C, D);
+
+                question = `\\frac{${f1.latex}x^{${p}} \\cdot ${f2.latex}x^{${q}}}{${E}x^{${r}}}`;
+
+                let numCoeff = simplifyFractionObj(f1.n * f2.n, f1.d * f2.d);
+                let numPower = p + q;
+                let step1 = `\\frac{${numCoeff.latex}x^{${numPower}}}{${E}x^{${r}}}`;
+
+                let finalCoeff = simplifyFractionObj(numCoeff.n, numCoeff.d * E);
+                let finalPower = numPower - r;
+                let step2 = `${finalCoeff.latex}x^{${finalPower}}`;
+
+                solution = `$$${question}$$ $$= ${step1}$$ $$= ${step2}$$`;
+
+            } else if (archetype === 3) {
+                // --- Archetype 3: Power of a Power with Negative Fractional Bases ---
+                let A = Math.floor(Math.random() * 3) + 2; 
+                let B = Math.floor(Math.random() * 3) + 2; 
+                while (A === B) { B = Math.floor(Math.random() * 3) + 2; }
+                let m = Math.floor(Math.random() * 5) - 2; 
+                if (m === 0) m = 3;
+                let p = Math.floor(Math.random() * 2) - 3; // -2 or -3
+
+                let f1 = simplifyFractionObj(A, B);
+                question = `\\left(${f1.latex}x^{${m}}\\right)^{${p}}`;
+
+                let invP = -p;
+                let step1 = `\\left(\\frac{${f1.d}}{${f1.n}}\\right)^{${invP}} \\cdot \\left(x^{${m}}\\right)^{${p}}`;
+
+                let finalNum = Math.pow(f1.d, invP);
+                let finalDen = Math.pow(f1.n, invP);
+                let finalCoeff = simplifyFractionObj(finalNum, finalDen);
+                let finalPower = m * p;
+                let step2 = `${finalCoeff.latex}x^{${finalPower}}`;
+
+                solution = `$$${question}$$ $$= ${step1}$$ $$= ${step2}$$`;
+
+            } else if (archetype === 4) {
+                // --- Archetype 4: Splitting Polynomial Fractions (Monomial Radical Denominator) ---
+                let D = Math.floor(Math.random() * 3) + 2; // Denominator coefficient 2-4
+                let A = Math.floor(Math.random() * 7) + 2;
+                let B = Math.floor(Math.random() * 13) - 6;
+                let C = Math.floor(Math.random() * 13) - 6;
+                while (B === 0) B = Math.floor(Math.random() * 6) - 3;
+                while (C === 0) C = Math.floor(Math.random() * 6) - 3;
+
+                let numStr = `${A}x^2 ${formatTerm(B, "x", false)} ${formatTerm(C, "", false)}`;
+                question = `\\frac{${numStr}}{${D}\\sqrt{x}}`;
+
+                let step1 = `\\frac{${A}x^2}{${D}x^{\\frac{1}{2}}} ${B > 0 ? "+ \\frac{" + B : "- \\frac{" + Math.abs(B)}x}{${D}x^{\\frac{1}{2}}} ${C > 0 ? "+ \\frac{" + C : "- \\frac{" + Math.abs(C)}}{${D}x^{\\frac{1}{2}}}`;
+
+                let c1 = simplifyFractionObj(A, D);
+                let c2 = simplifyFractionObj(B, D);
+                let c3 = simplifyFractionObj(C, D);
+
+                let step2 = formatIndexTerm(c1, "x^{\\frac{3}{2}}", true) + " " + 
+                            formatIndexTerm(c2, "x^{\\frac{1}{2}}", false) + " " + 
+                            formatIndexTerm(c3, "x^{-\\frac{1}{2}}", false);
+
+                solution = `$$${question}$$ $$= ${step1}$$ $$= ${step2}$$`;
+            }
+
+            return {
+                promptText: "Using the laws of indices, write the following expression in the form \\(kx^n\\) (or as a sum of \\(kx^n\\) terms):",
+                question: `$$${question}$$`,
+                solution: solution
+            };
+        }
+
+        function generateSurdsSimplifyQuestion() {
+            const squareFree = [2, 3, 5, 6, 7, 10, 11];
+            const m = squareFree[Math.floor(Math.random() * squareFree.length)];
+            const k = Math.floor(Math.random() * 8) + 2; // Perfect square root factor (2 to 9)
+            const N = k * k * m;
+            
+            let question = `\\sqrt{${N}}`;
+            let step1 = `\\sqrt{${k * k} \\times ${m}}`;
+            let step2 = `\\sqrt{${k * k}} \\times \\sqrt{${m}}`;
+            let finalAns = `${k}\\sqrt{${m}}`;
+            
+            return {
+                promptText: "Simplify the surd completely:",
+                question: `$$${question}$$`,
+                solution: `$$${question}$$ $$= ${step1}$$ $$= ${step2}$$ $$= ${finalAns}$$`
+            };
+        }
+
+        function generateSurdsArithmeticQuestion() {
+            let question = "", solution = "";
+            const isExpansion = Math.random() < 0.5;
+
+            if (!isExpansion) {
+                // --- Subtype A: Addition & Subtraction of like surds ---
+                const m = [2, 3, 5, 7][Math.floor(Math.random() * 4)];
+                const k1 = Math.floor(Math.random() * 3) + 2; // 2 to 4
+                let k2 = Math.floor(Math.random() * 3) + 2;
+                while (k1 === k2) k2 = Math.floor(Math.random() * 3) + 2;
+                
+                let c1 = Math.floor(Math.random() * 4) + 1;
+                let c2 = Math.floor(Math.random() * 4) + 1;
+                if (Math.random() < 0.5) c2 = -c2;
+
+                let inside1 = k1 * k1 * m;
+                let inside2 = k2 * k2 * m;
+
+                question = `${c1 === 1 ? "" : c1}\\sqrt{${inside1}} ${c2 > 0 ? "+" : "-"} ${Math.abs(c2) === 1 ? "" : Math.abs(c2)}\\sqrt{${inside2}}`;
+                
+                let out1 = c1 * k1;
+                let out2 = c2 * k2;
+                let step1 = `${c1 === 1 ? "" : c1}(${k1}\\sqrt{${m}}) ${c2 > 0 ? "+" : "-"} ${Math.abs(c2) === 1 ? "" : Math.abs(c2)}(${k2}\\sqrt{${m}})`;
+                let step2 = `${out1}\\sqrt{${m}} ${out2 > 0 ? "+" : "-"} ${Math.abs(out2)}\\sqrt{${m}}`;
+                
+                let finalCoeff = out1 + out2;
+                let finalAns = "";
+                if (finalCoeff === 0) finalAns = "0";
+                else if (finalCoeff === 1) finalAns = `\\sqrt{${m}}`;
+                else if (finalCoeff === -1) finalAns = `-\\sqrt{${m}}`;
+                else finalAns = `${finalCoeff}\\sqrt{${m}}`;
+
+                solution = `$$${question}$$ $$= ${step1}$$ $$= ${step2}$$ $$= ${finalAns}$$`;
+            } else {
+                // --- Subtype B: Multiplying brackets (Double Expansion) ---
+                const m = [2, 3, 5][Math.floor(Math.random() * 3)];
+                let a = 0, b = 0, c = 0, d = 0;
+                while (a === 0) a = Math.floor(Math.random() * 9) - 4; // -4 to 4
+                while (b === 0) b = Math.floor(Math.random() * 5) - 2; // -2 to 2
+                while (c === 0) c = Math.floor(Math.random() * 9) - 4;
+                while (d === 0) d = Math.floor(Math.random() * 5) - 2;
+
+                let bSurdStr = Math.abs(b) === 1 ? `\\sqrt{${m}}` : `${Math.abs(b)}\\sqrt{${m}}`;
+                let dSurdStr = Math.abs(d) === 1 ? `\\sqrt{${m}}` : `${Math.abs(d)}\\sqrt{${m}}`;
+
+                question = `\\left(${a} ${b > 0 ? "+" : "-"} ${bSurdStr}\\right)\\left(${c} ${d > 0 ? "+" : "-"} ${dSurdStr}\\right)`;
+
+                let first = a * c;
+                let outer = a * d;
+                let inner = b * c;
+                let last = b * d * m;
+
+                let step1 = `${first} ${outer > 0 ? "+" : "-"} ${Math.abs(outer)}\\sqrt{${m}} ${inner > 0 ? "+" : "-"} ${Math.abs(inner)}\\sqrt{${m}} ${last > 0 ? "+" : "-"} ${Math.abs(last)}`;
+                
+                let finalConst = first + last;
+                let finalSurdCoeff = outer + inner;
+                
+                let finalAns = `${finalConst}`;
+                if (finalSurdCoeff !== 0) {
+                    let finalSurdStr = Math.abs(finalSurdCoeff) === 1 ? `\\sqrt{${m}}` : `${Math.abs(finalSurdCoeff)}\\sqrt{${m}}`;
+                    finalAns += ` ${finalSurdCoeff > 0 ? "+" : "-"} ${finalSurdStr}`;
+                }
+
+                solution = `$$${question}$$ $$= ${step1}$$ $$= ${finalAns}$$`;
+            }
+
+            return {
+                promptText: "Simplify the following expression by performing the operations:",
+                question: `$$${question}$$`,
+                solution: solution
+            };
+        }
+
+        function buildLinearSimEquationStr(a, b, c, layoutType) {
+            let cStr = Number(c.toFixed(1)).toString(); 
+            
+            if (layoutType === 0) {
+                // Type 0: ax + by = c (Standard)
+                return `${formatTerm(a, "x", true)} ${formatTerm(b, "y", false)} = ${cStr}`;
+            } else if (layoutType === 1) {
+                // Type 1: by + ax = c (Reordered variables)
+                return `${formatTerm(b, "y", true)} ${formatTerm(a, "x", false)} = ${cStr}`;
+            } else if (layoutType === 2) {
+                // Type 2: ax = c - by (Variables split)
+                let minusB = -b;
+                return `${formatTerm(a, "x", true)} = ${cStr} ${formatTerm(minusB, "y", false)}`;
+            } else {
+                // Type 3: by = c - ax (Variables split, alternative)
+                let minusA = -a;
+                return `${formatTerm(b, "y", true)} = ${cStr} ${formatTerm(minusA, "x", false)}`;
+            }
+        }
+
+        function generateSimultaneousLinearQuestion() {
+            let a1 = 0, b1 = 0, a2 = 0, b2 = 0, det = 0;
+            
+            // Step 1: Secure independent equations with varied coefficient signs
+            while (det === 0) {
+                a1 = (Math.floor(Math.random() * 9) - 4); // -4 to 4
+                b1 = (Math.floor(Math.random() * 9) - 4);
+                a2 = (Math.floor(Math.random() * 9) - 4);
+                b2 = (Math.floor(Math.random() * 9) - 4);
+                
+                // Keep coefficients non-zero to preserve the targeted sign profiles
+                if (a1 === 0) a1 = 2;
+                if (b1 === 0) b1 = -3;
+                if (a2 === 0) a2 = -1;
+                if (b2 === 0) b2 = 4;
+                
+                det = (a1 * b2) - (a2 * b1);
+            }
+
+            // Step 2: Generate target 1-decimal-place values to block guess-and-check
+            let x = 0, y = 0;
+            while ((x === 0 && y === 0) || (Number.isInteger(x) && Number.isInteger(y))) {
+                x = (Math.floor(Math.random() * 81) - 40) / 10; // e.g. -3.4, 2.5
+                y = (Math.floor(Math.random() * 81) - 40) / 10;
+            }
+
+            // Calculate precise constants
+            let c1 = (a1 * x) + (b1 * y);
+            let c2 = (a2 * x) + (b2 * y);
+
+            // Step 3: Randomize the presentation layout types for structural challenge
+            let layout1 = Math.floor(Math.random() * 4);
+            let layout2 = Math.floor(Math.random() * 4);
+            while (layout1 === 0 && layout2 === 0) { // Avoid standard-standard combination
+                layout2 = Math.floor(Math.random() * 4);
+            }
+
+            let eq1Raw = buildLinearSimEquationStr(a1, b1, c1, layout1);
+            let eq2Raw = buildLinearSimEquationStr(a2, b2, c2, layout2);
+
+            // Step 4: Map standard tracking strings for the solution layout
+            let std1 = `${formatTerm(a1, "x", true)} ${formatTerm(b1, "y", false)} = ${Number(c1.toFixed(1))}`;
+            let std2 = `${formatTerm(a2, "x", true)} ${formatTerm(b2, "y", false)} = ${Number(c2.toFixed(1))}`;
+
+            // Scale factor variables for algebraic elimination step matching
+            let m1_a = a1 * a2, m1_b = b1 * a2, m1_c = c1 * a2;
+            let m2_a = a2 * a1, m2_b = b2 * a1, m2_c = c2 * a1;
+
+            let mult1 = `${formatTerm(m1_a, "x", true)} ${formatTerm(m1_b, "y", false)} = ${Number(m1_c.toFixed(1))}`;
+            let mult2 = `${formatTerm(m2_a, "x", true)} ${formatTerm(m2_b, "y", false)} = ${Number(m2_c.toFixed(1))}`;
+
+            let sub_b = m1_b - m2_b;
+            let sub_c = m1_c - m2_c;
+            
+            let subStr = `${formatTerm(sub_b, "y", true)} = ${Number(sub_c.toFixed(1))}`;
+            let yValStr = Number(y.toFixed(1)).toString();
+            let xValStr = Number(x.toFixed(1)).toString();
+
+            let b1_y = b1 * y;
+            let signSub = (b1_y >= 0) ? "+" : "-";
+            let subBackStr = `${formatTerm(a1, "x", true)} ${signSub} ${Number(Math.abs(b1_y).toFixed(1))} = ${Number(c1.toFixed(1))}`;
+            let mainXStr = `${formatTerm(a1, "x", true)} = ${Number((c1 - b1_y).toFixed(1))}`;
+
+            let question = `$$\\begin{cases} ${eq1Raw} \\\\ ${eq2Raw} \\end{cases}$$`;
+            
+            let solution = `$$\\text{Rearrange both equations to standard } ax + by = c \\text{ form:}$$` +
+                           `$$\\begin{cases} (1) \\quad ${std1} \\\\ (2) \\quad ${std2} \\end{cases}$$` +
+                           `$$\\text{Multiply (1) by } ${a2} \\text{ and (2) by } ${a1} \\text{ to align } x \\text{ coefficients:}$$` +
+                           `$$\\begin{cases} (3) \\quad ${mult1} \\\\ (4) \\quad ${mult2} \\end{cases}$$` +
+                           `$$\\text{Subtract equation (4) from equation (3) to eliminate } x:$$` +
+                           `$$${subStr}$$` +
+                           `$$y = ${yValStr}$$` +
+                           `$$\\text{Substitute } y = ${yValStr} \\text{ back into equation (1):}$$` +
+                           `$$${subBackStr}$$` +
+                           `$$${mainXStr}$$` +
+                           `$$x = ${xValStr}$$` +
+                           `$$\\text{Final Solution: } x = ${xValStr}, \\; y = ${yValStr}$$`;
+
+            return {
+                promptText: "Solve the following pair of linear simultaneous equations. Give your answers as exact integers or decimals:",
+                question: question,
+                solution: solution
+            };
+        }
+
+        function generateTrigRightAngleQuestion() {
+            // 1. Choose between finding a Side (0) or an Angle (1)
+            const isFindingAngle = Math.random() < 0.5;
+            
+            // Generate standard clean geometric parameters
+            let thetaDeg = Math.floor(Math.random() * 36) + 25; // 25 to 60 degrees
+            let thetaRad = (thetaDeg * Math.PI) / 180;
+            
+            let sideGiven = Math.floor(Math.random() * 11) + 5; // Clean integer side 5 to 15
+            let sideOpp, sideAdj, sideHyp;
+            let labelOpp = "", labelAdj = "", labelHyp = "", labelAngle = "";
+            let promptStr = "";
+            let solutionStr = "";
+
+            if (!isFindingAngle) {
+                // --- CATEGORY A: FIND A MISSING SIDE ---
+                promptStr = "Find the missing side length, \\(x\\), correct to 1 decimal place:";
+                labelAngle = `${thetaDeg}°`;
+                
+                const subType = Math.floor(Math.random() * 3); // 0: Sin, 1: Cos, 2: Tan
+                if (subType === 0) {
+                    // Sine ratio: sin(theta) = O / H. Let's give H, find O.
+                    sideHyp = sideGiven;
+                    sideOpp = sideHyp * Math.sin(thetaRad);
+                    sideAdj = sideHyp * Math.cos(thetaRad);
+                    labelHyp = `${sideHyp}`;
+                    labelOpp = "x";
+                    
+                    let ans = Number(sideOpp.toFixed(1));
+                    solutionStr = `$$\\sin(\\theta) = \\frac{\\text{Opposite}}{\\text{Hypotenuse}}$$` +
+                                  `$$\\sin(${thetaDeg}^\\circ) = \\frac{x}{${sideHyp}}$$` +
+                                  `$$x = ${sideHyp} \\times \\sin(${thetaDeg}^\\circ)$$` +
+                                  `$$x \\approx ${ans}$$`;
+                } else if (subType === 1) {
+                    // Cosine ratio: cos(theta) = A / H. Let's give A, find H.
+                    sideAdj = sideGiven;
+                    sideHyp = sideAdj / Math.cos(thetaRad);
+                    sideOpp = sideHyp * Math.sin(thetaRad);
+                    labelAdj = `${sideAdj}`;
+                    labelHyp = "x";
+                    
+                    let ans = Number(sideHyp.toFixed(1));
+                    solutionStr = `$$\\cos(\\theta) = \\frac{\\text{Adjacent}}{\\text{Hypotenuse}}$$` +
+                                  `$$\\cos(${thetaDeg}^\\circ) = \\frac{${sideAdj}}{x}$$` +
+                                  `$$x = \\frac{${sideAdj}}{\\cos(${thetaDeg}^\\circ)}$$` +
+                                  `$$x \\approx ${ans}$$`;
+                } else {
+                    // Tangent ratio: tan(theta) = O / A. Let's give A, find O.
+                    sideAdj = sideGiven;
+                    sideOpp = sideAdj * Math.tan(thetaRad);
+                    sideHyp = sideAdj / Math.cos(thetaRad);
+                    labelAdj = `${sideAdj}`;
+                    labelOpp = "x";
+                    
+                    let ans = Number(sideOpp.toFixed(1));
+                    solutionStr = `$$\\tan(\\theta) = \\frac{\\text{Opposite}}{\\text{Adjacent}}$$` +
+                                  `$$\\tan(${thetaDeg}^\\circ) = \\frac{x}{${sideAdj}}$$` +
+                                  `$$x = ${sideAdj} \\times \\tan(${thetaDeg}^\\circ)$$` +
+                                  `$$x \\approx ${ans}$$`;
+                }
+            } else {
+                // --- CATEGORY B: FIND A MISSING ANGLE ---
+                promptStr = "Find the missing angle, \\(\\theta\\), correct to 1 decimal place:";
+                labelAngle = "θ";
+                
+                const subType = Math.floor(Math.random() * 3); // 0: Sin, 1: Cos, 2: Tan
+                if (subType === 0) {
+                    // Given Opp and Hyp
+                    sideHyp = Math.floor(Math.random() * 8) + 12; // 12 to 19
+                    sideOpp = Math.floor(Math.random() * 5) + 6;  // 6 to 10
+                    sideAdj = Math.sqrt(sideHyp*sideHyp - sideOpp*sideOpp);
+                    thetaRad = Math.asin(sideOpp / sideHyp);
+                    thetaDeg = (thetaRad * 180) / Math.PI;
+                    
+                    labelOpp = `${sideOpp}`;
+                    labelHyp = `${sideHyp}`;
+                    
+                    let ans = Number(thetaDeg.toFixed(1));
+                    solutionStr = `$$\\sin(\\theta) = \\frac{\\text{Opposite}}{\\text{Hypotenuse}}$$` +
+                                  `$$\\sin(\\theta) = \\frac{${sideOpp}}{${sideHyp}}$$` +
+                                  `$$\\theta = \\sin^{-1}\\left(\\frac{${sideOpp}}{${sideHyp}}\\right)$$` +
+                                  `$$\\theta \\approx ${ans}^\\circ$$`;
+                } else if (subType === 1) {
+                    // Given Adj and Hyp
+                    sideHyp = Math.floor(Math.random() * 8) + 12;
+                    sideAdj = Math.floor(Math.random() * 5) + 6;
+                    sideOpp = Math.sqrt(sideHyp*sideHyp - sideAdj*sideAdj);
+                    thetaRad = Math.acos(sideAdj / sideHyp);
+                    thetaDeg = (thetaRad * 180) / Math.PI;
+
+                    labelAdj = `${sideAdj}`;
+                    labelHyp = `${sideHyp}`;
+
+                    let ans = Number(thetaDeg.toFixed(1));
+                    solutionStr = `$$\\cos(\\theta) = \\frac{\\text{Adjacent}}{\\text{Hypotenuse}}$$` +
+                                  `$$\\cos(\\theta) = \\frac{${sideAdj}}{${sideHyp}}$$` +
+                                  `$$\\theta = \\cos^{-1}\\left(\\frac{${sideAdj}}{${sideHyp}}\\right)$$` +
+                                  `$$\\theta \\approx ${ans}^\\circ$$`;
+                } else {
+                    // Given Opp and Adj
+                    sideAdj = Math.floor(Math.random() * 7) + 5;  // 5 to 11
+                    sideOpp = Math.floor(Math.random() * 7) + 5;
+                    sideHyp = Math.sqrt(sideAdj*sideAdj + sideOpp*sideOpp);
+                    thetaRad = Math.atan(sideOpp / sideAdj);
+                    thetaDeg = (thetaRad * 180) / Math.PI;
+                    
+                    labelOpp = `${sideOpp}`;
+                    labelAdj = `${sideAdj}`;
+                    
+                    let ans = Number(thetaDeg.toFixed(1));
+                    solutionStr = `$$\\tan(\\theta) = \\frac{\\text{Opposite}}{\\text{Adjacent}}$$` +
+                                  `$$\\tan(\\theta) = \\frac{${sideOpp}}{${sideAdj}}$$` +
+                                  `$$\\theta = \\tan^{-1}\\left(\\frac{${sideOpp}}{${sideAdj}}\\right)$$` +
+                                  `$$\\theta \\approx ${ans}^\\circ$$`;
+                }
+            }
+
+            // --- VISUAL RENDERING ENGINE (SVG CANVAS DIAGRAM) ---
+            // Scaled up to 180px to fill the 300x300 bounding viewport beautifully
+            const targetHypSize = 180; 
+            const b = targetHypSize * Math.cos(thetaRad); // Pixel Base
+            const h = targetHypSize * Math.sin(thetaRad); // Pixel Height
+            
+            // Centroid calculation to act as the pivot point for rotation
+            const cx = b / 3;
+            const cy = h / 3;
+            const alpha = Math.random() * 2 * Math.PI; // Randomized full 360-degree rotation angle
+
+            // Projection formula mapping internal triangle vectors onto the canvas plane
+            function getCanvasCoords(localX, localY) {
+                let rx = localX - cx;
+                let ry = localY - cy;
+                return {
+                    x: Math.round(rx * Math.cos(alpha) - ry * Math.sin(alpha) + 150),
+                    y: Math.round(rx * Math.sin(alpha) + ry * Math.cos(alpha) + 150)
+                };
+            }
+
+            // Map absolute vertices
+            let vRight = getCanvasCoords(0, 0);       // Right-angle corner
+            let vBase = getCanvasCoords(b, 0);        // Corner containing Theta
+            let vHeight = getCanvasCoords(0, h);      // Top ceiling corner
+
+            // Map right angle indicator box vertices
+            const s = 16; 
+            let r1 = getCanvasCoords(s, 0);
+            let r2 = getCanvasCoords(s, s);
+            let r3 = getCanvasCoords(0, s);
+
+            // Calculate text projection vectors cleanly padded outward from the boundary paths
+            let textAdj = getCanvasCoords(b / 2, -18);
+            let textOpp = getCanvasCoords(-20, h / 2);
+            let textHyp = getCanvasCoords(b / 2 + (18 * h / targetHypSize), h / 2 + (18 * b / targetHypSize));
+            
+            // Angle text targeted precisely down the internal geometric bisector line
+            let textAngle = getCanvasCoords(b - 40 * Math.cos(thetaRad / 2), 40 * Math.sin(thetaRad / 2));
+
+            // Compile localized dynamic SVG structure
+            let svgStr = `<svg width="300" height="300" style="background:#fdfdfd; border:1px solid #e2e8f0; border-radius:6px; display:block; margin:10px auto;">
+                <polygon points="${vRight.x},${vRight.y} ${vBase.x},${vBase.y} ${vHeight.x},${vHeight.y}" fill="none" stroke="#1e293b" stroke-width="2.5" />
+                
+                <polyline points="${r1.x},${r1.y} ${r2.x},${r2.y} ${r3.x},${r3.y}" fill="none" stroke="#475569" stroke-width="1.5" />
+                
+                ${labelAdj ? `<text x="${textAdj.x}" y="${textAdj.y}" font-family="sans-serif" font-weight="600" font-size="15" fill="#0f172a" text-anchor="middle" dominant-baseline="central">${labelAdj}</text>` : ""}
+                ${labelOpp ? `<text x="${textOpp.x}" y="${textOpp.y}" font-family="sans-serif" font-weight="600" font-size="15" fill="#0f172a" text-anchor="middle" dominant-baseline="central">${labelOpp}</text>` : ""}
+                ${labelHyp ? `<text x="${textHyp.x}" y="${textHyp.y}" font-family="sans-serif" font-weight="600" font-size="15" fill="#0f172a" text-anchor="middle" dominant-baseline="central">${labelHyp}</text>` : ""}
+                <text x="${textAngle.x}" y="${textAngle.y}" font-family="sans-serif" font-weight="bold" font-size="14" fill="#2563eb" text-anchor="middle" dominant-baseline="central">${labelAngle}</text>
+            </svg>`;
+
+            return {
+                promptText: promptStr,
+                question: svgStr,
+                solution: solutionStr
+            };
+        }
+
+        function generateAlgFracSimplify() {
+            const rand = Math.random();
+            let type = 'addsub';
+            if (rand > 0.33 && rand < 0.66) type = 'mult';
+            else if (rand >= 0.66) type = 'div';
+
+            let promptStr = "";
+            let questionStr = "";
+            let solutionStr = "";
+
+            // Helper to format terms gracefully (e.g. "+ 3" or "- 4")
+            const fmt = (n) => n < 0 ? `- ${Math.abs(n)}` : `+ ${n}`;
+
+            if (type === 'addsub') {
+                let a = Math.floor(Math.random() * 9) - 4; 
+                let b = Math.floor(Math.random() * 9) - 4;
+                while (b === a || a === 0 || b === 0) b = Math.floor(Math.random() * 9) - 4;
+                
+                let p = Math.floor(Math.random() * 4) + 2; 
+                let q = Math.floor(Math.random() * 4) + 2; 
+                const isAdd = Math.random() < 0.5;
+
+                promptStr = "Express as a single fraction in its simplest form:";
+                questionStr = `$$\\frac{${p}}{x ${fmt(a)}} ${isAdd ? '+' : '-'} \\frac{${q}}{x ${fmt(b)}}$$`;
+
+                let coeffX = isAdd ? (p + q) : (p - q);
+                let constant = isAdd ? (p * b + q * a) : (p * b - q * a);
+                
+                let numStr = "";
+                if (coeffX === 0) numStr = `${constant}`;
+                else if (coeffX === 1) numStr = `x ${fmt(constant)}`;
+                else if (coeffX === -1) numStr = `-x ${fmt(constant)}`;
+                else numStr = `${coeffX}x ${constant !== 0 ? fmt(constant) : ''}`;
+
+                solutionStr = `**Step 1: Find a common denominator**` +
+                              `$$= \\frac{${p}(x ${fmt(b)})}{(x ${fmt(a)})(x ${fmt(b)})} ${isAdd ? '+' : '-'} \\frac{${q}(x ${fmt(a)})}{(x ${fmt(a)})(x ${fmt(b)})}$$` +
+                              `**Step 2: Expand the numerators**` +
+                              `$$= \\frac{${p}x ${fmt(p*b)} ${isAdd ? '+' : '-'} (${q}x ${fmt(q*a)})}{(x ${fmt(a)})(x ${fmt(b)})}$$` +
+                              `**Step 3: Simplify the numerator**` +
+                              `$$= \\frac{${numStr}}{(x ${fmt(a)})(x ${fmt(b)})}$$`;
+            
+            } else if (type === 'mult') {
+                let a = Math.floor(Math.random() * 5) + 2; 
+                let b = Math.floor(Math.random() * 9) - 4; 
+                while (b === a || b === -a || b === 0) b = Math.floor(Math.random() * 9) - 4;
+                let c = Math.floor(Math.random() * 4) + 2; 
+
+                let isPartial = Math.random() < 0.5;
+                let signA = Math.random() < 0.5 ? a : -a;
+
+                promptStr = "Simplify the following expression fully:";
+                
+                if (isPartial) {
+                    questionStr = `$$\\frac{x^2 - ${a*a}}{x ${fmt(b)}} \\times \\frac{${c}}{x ${fmt(signA)}}$$`;
+                    solutionStr = `**Step 1: Factorise expressions**` +
+                                  `$$= \\frac{(x - ${a})(x + ${a})}{x ${fmt(b)}} \\times \\frac{${c}}{x ${fmt(signA)}}$$` +
+                                  `**Step 2: Cancel the common factor of \\((x ${fmt(signA)})\\)**` +
+                                  `$$= \\frac{${c}(x ${fmt(-signA)})}{x ${fmt(b)}}$$`;
+                } else {
+                    questionStr = `$$\\frac{x^2 - ${a*a}}{x ${fmt(b)}} \\times \\frac{${c}x ${fmt(c*b)}}{x ${fmt(signA)}}$$`;
+                    solutionStr = `**Step 1: Factorise expressions**` +
+                                  `$$= \\frac{(x - ${a})(x + ${a})}{x ${fmt(b)}} \\times \\frac{${c}(x ${fmt(b)})}{x ${fmt(signA)}}$$` +
+                                  `**Step 2: Cancel common factors \\((x ${fmt(signA)})\\) and \\((x ${fmt(b)})\\)**` +
+                                  `$$= ${c}(x ${fmt(-signA)})$$` +
+                                  `$$= ${c}x ${fmt(-c*signA)}$$`;
+                }
+            } else {
+                let a = Math.floor(Math.random() * 5) + 2; 
+                let b = Math.floor(Math.random() * 9) - 4; 
+                while (b === a || b === -a || b === 0) b = Math.floor(Math.random() * 9) - 4;
+                let c = Math.floor(Math.random() * 4) + 2; 
+
+                let isPartial = Math.random() < 0.5;
+                let signA = Math.random() < 0.5 ? a : -a;
+
+                promptStr = "Simplify the following expression fully:";
+
+                if (isPartial) {
+                    questionStr = `$$\\frac{x^2 - ${a*a}}{x ${fmt(b)}} \\div \\frac{x ${fmt(signA)}}{${c}}$$`;
+                    solutionStr = `**Step 1: Factorise and invert the second fraction to multiply**` +
+                                  `$$= \\frac{(x - ${a})(x + ${a})}{x ${fmt(b)}} \\times \\frac{${c}}{x ${fmt(signA)}}$$` +
+                                  `**Step 2: Cancel the common factor of \\((x ${fmt(signA)})\\)**` +
+                                  `$$= \\frac{${c}(x ${fmt(-signA)})}{x ${fmt(b)}}$$`;
+                } else {
+                    questionStr = `$$\\frac{x^2 - ${a*a}}{x ${fmt(b)}} \\div \\frac{x ${fmt(signA)}}{${c}x ${fmt(c*b)}}$$`;
+                    solutionStr = `**Step 1: Factorise and invert the second fraction to multiply**` +
+                                  `$$= \\frac{(x - ${a})(x + ${a})}{x ${fmt(b)}} \\times \\frac{${c}(x ${fmt(b)})}{x ${fmt(signA)}}$$` +
+                                  `**Step 2: Cancel common factors \\((x ${fmt(signA)})\\) and \\((x ${fmt(b)})\\)**` +
+                                  `$$= ${c}(x ${fmt(-signA)})$$` +
+                                  `$$= ${c}x ${fmt(-c*signA)}$$`;
+                }
+            }
+
+            return { promptText: promptStr, question: questionStr, solution: solutionStr };
+        }
+
+        function generateAlgFracSolve() {
+            let A, B, C, D, E, x1, x2;
+            let found = false;
+            let eqType = Math.random() < 0.6 ? 0 : 1; // 0: Two fractions, 1: One fraction + x
+
+            const fmt = (n) => n < 0 ? `- ${Math.abs(n)}` : `+ ${n}`;
+            const fmtTermX = (n) => {
+                if (n === 0) return "";
+                if (n === 1) return "+ x";
+                if (n === -1) return "- x";
+                return n > 0 ? `+ ${n}x` : `- ${Math.abs(n)}x`;
+            };
+
+            let promptStr = "Solve the equation for \\(x\\):";
+            let questionStr = "";
+            let solutionStr = "";
+
+            if (eqType === 0) {
+                while (!found) {
+                    x1 = Math.floor(Math.random() * 13) - 6; 
+                    x2 = Math.floor(Math.random() * 13) - 6; 
+                    B = Math.floor(Math.random() * 9) - 4;   
+                    D = Math.floor(Math.random() * 9) - 4;   
+                    
+                    let eChoices = [-3, -2, -1, 1, 2, 3];
+                    E = eChoices[Math.floor(Math.random() * eChoices.length)]; 
+
+                    if (B === D || B === 0 || D === 0 || x1 === -B || x1 === -D || x2 === -B || x2 === -D || x1 === 0 || x2 === 0 || x1 === x2) continue;
+                    
+                    let S = x1 + x2;
+                    let P = x1 * x2;
+                    
+                    let numerator = -E * (B * (S + B) + P);
+                    let denominator = D - B;
+                    
+                    if (numerator % denominator === 0) {
+                        A = numerator / denominator;
+                        C = E * (S + B + D) - A;
+                        if (A !== 0 && C !== 0 && Math.abs(A) < 25 && Math.abs(C) < 25) found = true;
+                    }
+                }
+
+                let op = C < 0 ? '-' : '+';
+                let absC = Math.abs(C);
+                questionStr = `$$\\frac{${A}}{x ${fmt(B)}} ${op} \\frac{${absC}}{x ${fmt(D)}} = ${E}$$`;
+
+                let linearB = (E * (B + D) - A - C);
+                let constB = (E * B * D - A * D - C * B);
+                let ePrefix = E === 1 ? "" : (E === -1 ? "-" : E);
+                let rhsExpandedDist = `${ePrefix}x^2 ${fmtTermX(E*(B+D))} ${fmt(E*B*D)}`;
+
+                solutionStr = `**Step 1: Multiply through by \\((x ${fmt(B)})(x ${fmt(D)})\\)**` +
+                              `$$${A}(x ${fmt(D)}) ${op} ${absC}(x ${fmt(B)}) = ${E}(x ${fmt(B)})(x ${fmt(D)})$$` +
+                              `**Step 2: Expand both sides**` +
+                              `$$${A}x ${fmt(A*D)} ${fmt(C)}x ${fmt(C*B)} = ${rhsExpandedDist}$$` +
+                              `**Step 3: Collect terms to form a quadratic equal to 0**` +
+                              `$$0 = ${ePrefix}x^2 ${fmtTermX(linearB)} ${fmt(constB)}$$`;
+                
+                if (Math.abs(E) !== 1) solutionStr += `**Step 4: Divide by ${E} and factorise**\n$$0 = x^2 ${fmtTermX(linearB/E)} ${fmt(constB/E)}$$`;
+                else if (E === -1) solutionStr += `**Step 4: Multiply by -1 and factorise**\n$$0 = x^2 ${fmtTermX(-linearB)} ${fmt(-constB)}$$`;
+                else solutionStr += `**Step 4: Factorise and solve**`;
+
+            } else {
+                let signX = 1;
+                while (!found) {
+                    x1 = Math.floor(Math.random() * 13) - 6; 
+                    x2 = Math.floor(Math.random() * 13) - 6; 
+                    B = Math.floor(Math.random() * 9) - 4;   
+                    signX = Math.random() < 0.5 ? 1 : -1;
+
+                    if (B === 0 || x1 === -B || x2 === -B || x1 === 0 || x2 === 0 || x1 === x2) continue;
+
+                    let S = x1 + x2;
+                    let P = x1 * x2;
+
+                    if (signX === 1) {
+                        E = S + B;
+                        A = P + E * B;
+                    } else {
+                        E = -S - B;
+                        A = E * B - P;
+                    }
+
+                    if (A !== 0 && Math.abs(A) < 35 && Math.abs(E) < 15) found = true;
+                }
+
+                if (signX === 1) {
+                    questionStr = `$$x + \\frac{${A}}{x ${fmt(B)}} = ${E}$$`;
+                    solutionStr = `**Step 1: Multiply through by \\((x ${fmt(B)})\\)**` +
+                                  `$$x(x ${fmt(B)}) + ${A} = ${E === 0 ? '0' : `${E}(x ${fmt(B)})`}$$` +
+                                  `**Step 2: Expand and rearrange**` +
+                                  `$$x^2 ${fmtTermX(B)} + ${A} = ${E === 0 ? '0' : `${E}x ${fmt(E*B)}`}$$` +
+                                  `**Step 3: Collect terms to form a quadratic**` +
+                                  `$$x^2 ${fmtTermX(- (x1+x2))} ${fmt(x1*x2)} = 0$$` +
+                                  `**Step 4: Factorise and solve**`;
+                } else {
+                    questionStr = `$$\\frac{${A}}{x ${fmt(B)}} - x = ${E}$$`;
+                    solutionStr = `**Step 1: Multiply through by \\((x ${fmt(B)})\\)**` +
+                                  `$$${A} - x(x ${fmt(B)}) = ${E === 0 ? '0' : `${E}(x ${fmt(B)})`}$$` +
+                                  `**Step 2: Expand and rearrange**` +
+                                  `$$${A} - x^2 ${fmtTermX(-B)} = ${E === 0 ? '0' : `${E}x ${fmt(E*B)}`}$$` +
+                                  `**Step 3: Collect terms and make the \\(x^2\\) coefficient positive**` +
+                                  `$$0 = x^2 ${fmtTermX(- (x1+x2))} ${fmt(x1*x2)}$$` +
+                                  `**Step 4: Factorise and solve**`;
+                }
+            }
+
+            solutionStr += `$$0 = (x ${fmt(-x1)})(x ${fmt(-x2)})$$` +
+                           `$$x = ${x1} \\quad \\text{or} \\quad x = ${x2}$$`;
+
+            return { promptText: promptStr, question: questionStr, solution: solutionStr };
+        }
+
+        function generateQuestion() {
+    // 1. Automatically find all checked topics that exist in our registry
+    const activeTopics = Object.keys(questionRegistry).filter(topic => {
+        const checkbox = document.getElementById(`topic-${topic}`);
+        return checkbox && checkbox.checked;
+    });
+    
+    if (activeTopics.length === 0) {
+        alert("Please select at least one topic.");
+        return;
+    }
+
+    // 2. Randomly select one of the checked topic keys
+    const selectedTopic = activeTopics[Math.floor(Math.random() * activeTopics.length)];
+    
+    // 3. Dynamically call the corresponding generator function
+    const qData = questionRegistry[selectedTopic]();
+
+    // 4. Update the UI using data self-contained within the question object
+    document.getElementById('question-prompt').innerText = qData.promptText;
+    document.getElementById('question-display').innerHTML = qData.question;
+    
+    currentSolution = qData.solution;
+    
+    // Reset UI elements
+    document.getElementById('solution-container').style.display = 'none';
+    document.getElementById('solution-display').innerHTML = "";
+    document.getElementById('btn-solution').disabled = false;
+
+    // Trigger MathJax rendering
+    MathJax.typesetPromise();
+}
+
+        function revealSolution() {
+            document.getElementById('solution-display').innerHTML = currentSolution;
+            document.getElementById('solution-container').style.display = 'block';
+            document.getElementById('btn-solution').disabled = true;
+            
+            // Render the solution math
+            MathJax.typesetPromise();
+        }
+    </script>
+</body>
+</html>
